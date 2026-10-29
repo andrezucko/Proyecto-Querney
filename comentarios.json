@@ -1,0 +1,46 @@
+[
+    {
+        "nombre": "Anónimo",
+        "tipo": "cambio",
+        "mensaje": "testeo",
+        "fecha": "29\/10\/2026 07:16",
+        "imagen": "9bd9e45dbd241b3c.png"
+    },
+    {
+        "nombre": "Anónimo",
+        "tipo": "cambio",
+        "mensaje": "testeo",
+        "fecha": "29\/10\/2026 07:16"
+    },
+    {
+        "nombre": "Anónimo",
+        "tipo": "cambio",
+        "mensaje": "testeando...",
+        "fecha": "28\/10\/2026 22:00",
+        "imagen": "207680a2f57d69c7.webp"
+    },
+    {
+        "nombre": "hugo",
+        "tipo": "idea",
+        "mensaje": "sistemas ahorradores agua en casa",
+        "fecha": "27\/10\/2026 11:02"
+    },
+    {
+        "nombre": "testing",
+        "tipo": "duda",
+        "mensaje": "testing",
+        "fecha": "27\/10\/2026 08:09"
+    },
+    {
+        "nombre": "testeo",
+        "tipo": "cambio",
+        "mensaje": "testeo",
+        "fecha": "27\/10\/2026 08:09"
+    },
+    {
+        "nombre": "test",
+        "tipo": "idea",
+        "mensaje": "esto es un test",
+        "fecha": "27\/10\/2026 08:07"
+    }
+]
