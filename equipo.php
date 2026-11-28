@@ -14,41 +14,39 @@ $token = $_SESSION['token'] ??= bin2hex(random_bytes(16));
 $errores = [];
 $viejo = ['nombre' => '', 'tipo' => 'cambio', 'mensaje' => '', 'anonimo' => false];
 
-/* Guardar comentario (POST) */
+/* Guarda un comentario y su imagen opcional */
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $viejo['anonimo'] = isset($_POST['anonimo']);
-    // Si es anónimo, el nombre enviado se ignora por completo
-    $viejo['nombre']  = $viejo['anonimo'] ? '' : trim((string) ($_POST['nombre'] ?? ''));
-    $viejo['tipo']    = (string) ($_POST['tipo'] ?? '');
+    $viejo['nombre'] = $viejo['anonimo'] ? '' : trim((string) ($_POST['nombre'] ?? ''));
+    $viejo['tipo'] = (string) ($_POST['tipo'] ?? '');
     $viejo['mensaje'] = trim((string) ($_POST['mensaje'] ?? ''));
 
     if (!hash_equals($token, (string) ($_POST['token'] ?? ''))) {
-        $errores[] = 'La sesión expiró. Recarga la página e inténtalo de nuevo.';
+        $errores[] = 'La sesion expiro. Recarga la pagina e intentalo de nuevo.';
     }
     if (!$viejo['anonimo'] && !preg_match('/^.{1,40}$/su', $viejo['nombre'])) {
-        $errores[] = 'Escribe tu nombre (máximo 40 caracteres).';
+        $errores[] = 'Escribe tu nombre (maximo 40 caracteres).';
     }
     if (!isset($tipos[$viejo['tipo']])) {
-        $errores[] = 'Elige un tipo de comentario válido.';
+        $errores[] = 'Elige un tipo de comentario valido.';
     }
     if (!preg_match('/^.{5,300}$/su', $viejo['mensaje'])) {
         $errores[] = 'El mensaje debe tener entre 5 y 300 caracteres.';
     }
 
-    /* Imagen opcional */
     $f = $_FILES['imagen'] ?? null;
     $ext = null;
     $hayImagen = $f && $f['error'] !== UPLOAD_ERR_NO_FILE;
     if ($hayImagen) {
         if ($f['error'] !== UPLOAD_ERR_OK || !is_uploaded_file($f['tmp_name'])) {
-            $errores[] = 'No se pudo subir la imagen (máximo 5 MB).';
+            $errores[] = 'No se pudo subir la imagen (maximo 5 MB).';
         } elseif ($f['size'] > MAX_BYTES) {
-            $errores[] = 'La imagen pesa más de 5 MB.';
+            $errores[] = 'La imagen pesa mas de 5 MB.';
         } else {
             $mime = (new finfo(FILEINFO_MIME_TYPE))->file($f['tmp_name']);
             $ext = TIPOS_IMG[$mime] ?? null;
             if ($ext === null || @getimagesize($f['tmp_name']) === false) {
-                $errores[] = 'Formato de imagen no válido. Usa JPG, PNG, WEBP o GIF.';
+                $errores[] = 'Formato de imagen no valido. Usa JPG, PNG, WEBP o GIF.';
             }
         }
     }
@@ -67,10 +65,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if (!$errores) {
         $nuevo = [
-            'nombre'  => $viejo['anonimo'] ? 'Anónimo' : $viejo['nombre'],
-            'tipo'    => $viejo['tipo'],
+            'nombre' => $viejo['anonimo'] ? 'Anonimo' : $viejo['nombre'],
+            'tipo' => $viejo['tipo'],
             'mensaje' => $viejo['mensaje'],
-            'fecha'   => date('d/m/Y H:i'),
+            'fecha' => date('d/m/Y H:i'),
         ];
         if ($archivoImg !== null) {
             $nuevo['imagen'] = $archivoImg;
@@ -80,7 +78,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             @unlink(CARPETA_IMG_COMENTARIOS . '/' . $archivoImg);
         }
         if ($ok) {
-            $_SESSION['flash'] = 'Comentario guardado. ¡Gracias!';
+            $_SESSION['flash'] = 'Comentario guardado. Gracias.';
             header('Location: equipo.php');
             exit;
         }
@@ -99,7 +97,7 @@ $comentarios = leer_comentarios();
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>Cambios del equipo</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body class="embed">
 
@@ -122,7 +120,7 @@ $comentarios = leer_comentarios();
 
       <label class="check" for="anonimo">
         <input id="anonimo" name="anonimo" type="checkbox" value="1"<?= $viejo['anonimo'] ? ' checked' : '' ?>>
-        Publicar como anónimo
+        Publicar como anonimo
       </label>
 
       <label for="tipo">Tipo</label>
@@ -132,10 +130,10 @@ $comentarios = leer_comentarios();
         <?php endforeach; ?>
       </select>
 
-      <label for="mensaje">Mensaje <small>(máx. 300)</small></label>
+      <label for="mensaje">Mensaje <small>(max. 300)</small></label>
       <textarea id="mensaje" name="mensaje" rows="5" maxlength="300" required><?= e($viejo['mensaje']) ?></textarea>
 
-      <label for="imagen">Imagen <small>(opcional · JPG, PNG, WEBP o GIF · máx. 5 MB)</small></label>
+      <label for="imagen">Imagen <small>(opcional · JPG, PNG, WEBP o GIF · max. 5 MB)</small></label>
       <input id="imagen" name="imagen" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
 
       <button type="submit">Guardar comentario</button>
@@ -144,7 +142,7 @@ $comentarios = leer_comentarios();
     <div class="card">
       <h3>Comentarios guardados (<?= count($comentarios) ?>)</h3>
       <?php if (!$comentarios): ?>
-        <p class="note">Aún no hay comentarios.</p>
+        <p class="note">Aun no hay comentarios.</p>
       <?php else: ?>
         <ul class="lista-comentarios">
           <?php foreach ($comentarios as $c): ?>
@@ -166,17 +164,20 @@ $comentarios = leer_comentarios();
   </div>
 
 <script>
+/* Alterna el campo nombre cuando se marca anonimo */
 (function () {
   var chk = document.getElementById('anonimo');
   var campo = document.getElementById('campo-nombre');
   var inp = document.getElementById('nombre');
+
   function sync() {
     var anon = chk.checked;
     campo.hidden = anon;
-    inp.disabled = anon;       // un campo deshabilitado no se envía
+    inp.disabled = anon;
     inp.required = !anon;
-    if (anon) inp.value = '';  // no se conserva nada del nombre
+    if (anon) inp.value = '';
   }
+
   chk.addEventListener('change', sync);
   sync();
 })();
