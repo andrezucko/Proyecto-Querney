@@ -1,9 +1,5 @@
 <?php
-/*
- * DATOS DEL BACKEND
- * Aquí viven solo los datos que PHP procesa (búsqueda de observaciones y
- * tipos de comentario). El resto del contenido se edita directo en index.html.
- */
+
 return [
     'tipos' => ['cambio' => 'Cambio', 'duda' => 'Duda', 'idea' => 'Idea'],
 
