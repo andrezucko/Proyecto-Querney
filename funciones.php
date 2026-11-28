@@ -1,7 +1,6 @@
 <?php
 declare(strict_types=1);
 
-/* Utilidades compartidas por el backend (observaciones.php y equipo.php) */
 
 date_default_timezone_set('America/Tijuana');
 
