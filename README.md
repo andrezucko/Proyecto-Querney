@@ -2,7 +2,9 @@
 
 ### Descripción
 
-Este proyecto consiste en una pagina web hecha para concientizar el problema de la contaminación del agua en Mexicali mediante información presentada graficas, fotos, observaciones y una sección de comentarios para retroalimentar la propia pagina y tener información adicional proporcionada por los usuarios.
+Este proyecto consiste en una pagina web hecha para concientizar el problema de la contaminación del agua en Mexicali mediante información presentada graficas, fotos, observaciones y una sección de comentarios para retroalimentar la propia pagina y tener información adicional proporcionada por los usuarios. Tambien dentro de la pagina se propone la creación de un producto que funcione desde el hogar instalable en tinacos, tanques de agua o bombas que surten el agua que llega a las casas para mejorar la calidad del agua que entra a nuestros hogares.
+
+
 
 
 
