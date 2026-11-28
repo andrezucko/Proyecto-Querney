@@ -44,8 +44,7 @@ Ejecución
 
 
 
-Nota: Tambien se puede abrir la pagina desde: (Esto solo es para abrir la pagina no para tener los archivos del proyecto)
-
+Nota: Tambien se puede abrir la pagina desde: (http://proyecto-querney-5apgm.infinityfree.io/)
 ### Autores
 
 ● Figueroa Moreno Emmanuel
