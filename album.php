@@ -10,27 +10,28 @@ $token = $_SESSION['token'] ??= bin2hex(random_bytes(16));
 $errores = [];
 $viejo = ['descripcion' => ''];
 
+/* Procesa la subida de una nueva foto al album */
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $viejo['descripcion'] = trim((string) ($_POST['descripcion'] ?? ''));
     $f = $_FILES['foto'] ?? null;
 
     if (!hash_equals($token, (string) ($_POST['token'] ?? ''))) {
-        $errores[] = 'La sesión expiró. Recarga la página e inténtalo de nuevo.';
+        $errores[] = 'La sesion expiro. Recarga la pagina e intentalo de nuevo.';
     }
     if (!preg_match('/^.{3,150}$/su', $viejo['descripcion'])) {
-        $errores[] = 'La descripción debe tener entre 3 y 150 caracteres.';
+        $errores[] = 'La descripcion debe tener entre 3 y 150 caracteres.';
     }
 
     $ext = null;
     if (!$f || $f['error'] !== UPLOAD_ERR_OK || !is_uploaded_file($f['tmp_name'])) {
-        $errores[] = 'Selecciona una imagen (máximo 5 MB).';
+        $errores[] = 'Selecciona una imagen (maximo 5 MB).';
     } elseif ($f['size'] > MAX_BYTES) {
-        $errores[] = 'La imagen pesa más de 5 MB.';
+        $errores[] = 'La imagen pesa mas de 5 MB.';
     } else {
         $mime = (new finfo(FILEINFO_MIME_TYPE))->file($f['tmp_name']);
         $ext = TIPOS_IMG[$mime] ?? null;
         if ($ext === null || @getimagesize($f['tmp_name']) === false) {
-            $errores[] = 'Formato no válido. Usa JPG, PNG, WEBP o GIF.';
+            $errores[] = 'Formato no valido. Usa JPG, PNG, WEBP o GIF.';
         }
     }
 
@@ -41,7 +42,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $nombre = bin2hex(random_bytes(8)) . '.' . $ext;
         if (@move_uploaded_file($f['tmp_name'], CARPETA_FOTOS . '/' . $nombre)
             && guardar_foto(['archivo' => $nombre, 'descripcion' => $viejo['descripcion'], 'fecha' => date('d/m/Y H:i')])) {
-            $_SESSION['flash'] = 'Foto agregada al álbum.';
+            $_SESSION['flash'] = 'Foto agregada al album.';
             header('Location: album.php');
             exit;
         }
@@ -59,8 +60,8 @@ $fotos = leer_album();
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <title>Álbum</title>
-  <link rel="stylesheet" href="style.css">
+  <title>Album</title>
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body class="embed">
 
@@ -75,17 +76,17 @@ $fotos = leer_album();
     <h3>Agregar foto</h3>
     <input type="hidden" name="token" value="<?= e($token) ?>">
 
-    <label for="foto">Imagen <small>(JPG, PNG, WEBP o GIF · máx. 5 MB)</small></label>
+    <label for="foto">Imagen <small>(JPG, PNG, WEBP o GIF · max. 5 MB)</small></label>
     <input id="foto" name="foto" type="file" accept="image/jpeg,image/png,image/webp,image/gif" required>
 
-    <label for="descripcion">Descripción <small>(máx. 150)</small></label>
+    <label for="descripcion">Descripcion <small>(max. 150)</small></label>
     <input id="descripcion" name="descripcion" type="text" maxlength="150" value="<?= e($viejo['descripcion']) ?>" required>
 
     <button type="submit">Subir foto</button>
   </form>
 
   <?php if (!$fotos): ?>
-    <div class="card vacio">Aún no hay fotos en el álbum.</div>
+    <div class="card vacio">Aun no hay fotos en el album.</div>
   <?php else: ?>
     <div class="album">
       <?php foreach ($fotos as $ft): $arch = basename((string) ($ft['archivo'] ?? '')); ?>
